@@ -26,19 +26,11 @@ class EHIO_Admin {
 		return $links;
 	}
 
-	/** Plugins row: "Version | By eHowMe | Bulk optimization" only. */
+	/** Plugins row: "Version | By eHowMe | View details | Bulk optimization | คู่มือ". */
 	public static function row_meta( $meta, $file ) {
 		if ( $file === plugin_basename( EHIO_FILE ) ) {
-			// WordPress adds "View details" once the GitHub updater registers the slug.
-			$meta   = array_values(
-				array_filter(
-					$meta,
-					function ( $link ) {
-						return strpos( $link, 'tab=plugin-information' ) === false;
-					}
-				)
-			);
 			$meta[] = '<a href="' . esc_url( self::page_url() ) . '#ehio-bulk">Bulk optimization</a>';
+			$meta[] = '<a href="https://www.ehowme.com/ehowme-image-optimizer/docs/" target="_blank" rel="noopener">คู่มือ</a>';
 		}
 		return $meta;
 	}

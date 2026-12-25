@@ -28,13 +28,11 @@ class EHIO_Updater {
 		);
 
 		add_filter( 'puc_request_info_result-' . self::SLUG, array( __CLASS__, 'info' ) );
-		// Keep the Plugins row to "Version | By eHowMe | Bulk optimization".
 		// Dashboard > Updates still checks GitHub right away.
-		add_filter( 'puc_view_details_link-' . self::SLUG, '__return_empty_string' );
 		add_filter( 'puc_manual_check_link-' . self::SLUG, '__return_empty_string' );
 	}
 
-	/** Icon on the update screens, and no "not tested with your WordPress version" warning. */
+	/** Icon, banner and screenshots of the details window, and no "not tested with your WordPress version" warning. */
 	public static function info( $info ) {
 		if ( $info ) {
 			$base        = plugins_url( 'assets/', EHIO_FILE );
@@ -42,6 +40,28 @@ class EHIO_Updater {
 				'1x' => $base . 'icon-128.png?v=' . EHIO_VERSION,
 				'2x' => $base . 'icon-256x256.png?v=' . EHIO_VERSION,
 			);
+			$info->banners = array(
+				'low'  => $base . 'banner-772x250.jpg?v=' . EHIO_VERSION,
+				'high' => $base . 'banner-1544x500.jpg?v=' . EHIO_VERSION,
+			);
+			if ( is_array( $info->sections ) ) {
+				$shots = array(
+					1 => 'Bulk optimization: progress and space saved',
+					2 => 'Formats, compression and folders',
+					3 => 'Savings per image in the Media Library',
+				);
+				$html  = '';
+				foreach ( $shots as $n => $caption ) {
+					$url   = esc_url( $base . 'screenshot-' . $n . '.jpg?v=' . EHIO_VERSION );
+					$html .= '<li><a href="' . $url . '"><img src="' . $url . '" alt="' . esc_attr( $caption ) . '"></a><p>' . esc_html( $caption ) . '</p></li>';
+				}
+				$changelog = $info->sections['changelog'] ?? null;
+				unset( $info->sections['changelog'] );
+				$info->sections['screenshots'] = '<ol>' . $html . '</ol>';
+				if ( null !== $changelog ) {
+					$info->sections['changelog'] = $changelog; // Keep it the last tab.
+				}
+			}
 			$info->tested = get_bloginfo( 'version' );
 		}
 		return $info;

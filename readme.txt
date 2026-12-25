@@ -1,15 +1,67 @@
 === eHowMe Image Optimizer ===
+Contributors: angkul
+Tags: webp, avif, image optimization, performance
 Requires at least: 6.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Serves AVIF/WebP versions of uploaded JPEG/PNG images, and AVIF versions of WebP uploads. Conversion happens on your own
-worker server (see image-optimizer-worker), never on this host.
+Serves AVIF/WebP versions of your images. Originals and image URLs stay the same.
 
-The site needs an Access Token issued by the worker dashboard. Without one the plugin's
-API refuses every request and nothing is converted. The worker owner can disable a site
-or rotate its token at any time; originals keep being served either way.
+== Description ==
+
+eHowMe Image Optimizer makes the images on a WordPress site lighter. Each browser gets the smallest format it supports: AVIF, then WebP, then the original.
+
+Thai manual with screenshots: https://www.ehowme.com/ehowme-image-optimizer/docs/
+
+**Features**
+
+* AVIF and WebP copies of JPEG and PNG, and AVIF copies of WebP uploads
+* Originals are never changed. Turn the plugin off and the site serves them again
+* No URL changes, so Elementor CSS backgrounds are covered too
+* Conversion runs on the eHowMe worker server, not on your hosting
+* New uploads are converted automatically, or in bulk when you choose
+* Per-image control in the Media Library: re-optimize or exclude
+* Compression level, extra folders, maximum size and small-thumbnail options
+* Import of copies already made by Converter for Media
+* WP-CLI commands
+
+The site needs an access token from eHowMe. It only works on the domain it was issued for. Images are downloaded by the worker to be converted, and the copies are stored on your hosting.
+
+== Installation ==
+
+1. Ask eHowMe for an access token on LINE: https://lin.ee/WsBpuiu
+2. Install and activate the plugin.
+3. Go to Media → Image Optimizer, paste the token under Connection and press Connect.
+4. Press Start bulk optimization to convert the images already in the library.
+
+== Frequently Asked Questions ==
+
+= Do I need a token? =
+Yes. Without one nothing is converted and the site keeps serving the originals.
+
+= Will my images look worse? =
+The Balanced setting is hard to tell apart from the original. Use High quality for photography, or exclude single images.
+
+= What happens if a copy is larger than the original? =
+It is not used. The original is served instead.
+
+= Does it work with free Cloudflare? =
+Yes, with Bot Fight Mode off. See Advanced Settings → Firewall & bot protection.
+
+= Does it work on nginx? =
+Yes, but the rules from Advanced Settings must be added to the server configuration by hand.
+
+= Can I switch from Converter for Media? =
+Yes. Deactivate it but do not delete it, import its copies under Media → Image Optimizer, then delete it.
+
+== Screenshots ==
+
+1. Bulk optimization: progress and space saved
+2. Formats, compression and folders
+3. Savings per image in the Media Library
 
 == Dashboard (Media > Image Optimizer) ==
 
@@ -129,12 +181,16 @@ WordPress shows them on Dashboard > Updates and Plugins; visiting Dashboard > Up
 To release: raise the version in ehowme-image-optimizer.php (header and EHIO_VERSION) and
 "Stable tag" here, add a changelog entry, commit, then push a tag with the same number:
 
-    git tag v1.0.7 && git push origin main --tags
+    git tag v1.1.1 && git push origin main --tags
 
 The GitHub Action builds ehowme-image-optimizer.zip and attaches it to the release.
 It refuses to build when the tag and the version numbers in the files disagree.
 
 == Changelog ==
+
+= 1.1.1 =
+* Full details window: description, installation, FAQ, screenshots and banner.
+* The Plugins row shows "View details" and a link to the Thai manual.
 
 = 1.1.0 =
 * New setting "Small sizes": skip thumbnails under 200 or 400 px to keep fewer files on hosting plans with a file (inode) limit. Copies already made for those sizes are removed in the background.
